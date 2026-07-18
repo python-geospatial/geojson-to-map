@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geojson-to-map"
+version = "0.1.0"
+description = "Turn any GeoJSON / GeoPackage / GeoParquet / Shapefile into a standalone interactive Leaflet HTML map."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "python-geospatial.com", email = "hello@python-geospatial.com" }]
+keywords = ["geospatial", "geojson", "folium", "leaflet", "map", "geopandas", "choropleth"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "geopandas>=0.14",
+    "folium>=0.15",
+    "branca>=0.7",
+    "click>=8.1",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+classify = ["mapclassify>=2.5"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://python-geospatial.com"
+Repository = "https://github.com/python-geospatial/geojson-to-map"
+
+[project.scripts]
+geojson-to-map = "geojson_to_map.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geojson_to_map"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
